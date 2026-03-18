@@ -1,21 +1,29 @@
 // src/engine/input.js
 export function createInput(canvas) {
   const input = {
-    keys: { w: false },
+    keys: { w: false, space: false, r: false },
     mouse: { x: 0, y: 0, has: false },
   };
 
   function onKeyDown(e) {
     if (e.code === "KeyW") input.keys.w = true;
+
     if (e.code === "Space") {
       input.keys.space = true;
       e.preventDefault();
     }
+
+    if (e.code === "KeyR") {
+      input.keys.r = true;
+    }
   }
+
   function onKeyUp(e) {
     if (e.code === "KeyW") input.keys.w = false;
     if (e.code === "Space") input.keys.space = false;
+    if (e.code === "KeyR") input.keys.r = false;
   }
+  
   function onMouseMove(e) {
     const rect = canvas.getBoundingClientRect();
     input.mouse.x = (e.clientX - rect.left) * (canvas.width / rect.width);

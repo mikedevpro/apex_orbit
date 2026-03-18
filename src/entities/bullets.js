@@ -66,4 +66,4 @@ export function updateBullets(pool, dt, arena) {
       b.active = false;
     }
   }
-}
+}  
